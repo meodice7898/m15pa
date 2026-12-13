@@ -60,22 +60,60 @@ public class BookRepository {
 }
 
     public List<Book> findAll() {
-        // TODO: Write a prepared statement or a simple query to retrieve all books.
-        // Example: Use connection.createStatement() with a SELECT SQL query.
-        // Loop through the ResultSet to create Book objects and add them to the list.
-        return new ArrayList<>(); // TODO: replace this with the retrieved data.
+    List<Book> books = new ArrayList<>();
+
+    try (Connection connection = DatabaseUtility.getConnection();
+         Statement statement = connection.createStatement();
+         ResultSet result = statement.executeQuery("SELECT * FROM books")) {
+
+        while (result.next()) {
+            books.add(new Book(
+                result.getLong("id"),
+                result.getString("title"),
+                result.getString("author")
+            ));
+        }
+    } catch (SQLException e) {
+        e.printStackTrace();
     }
+
+    return books;
+}
 
     public Book findById(Long id) {
-        // TODO: Write a prepared statement to find a book by its ID.
-        // Example: Use connection.prepareStatement() with a SELECT query and a WHERE clause.
-        // Extract the book details from the ResultSet.
-        return null; // TODO: replace this with the retrieved data.
+    String sql = "SELECT * FROM books WHERE id = ?";
+
+    try (Connection connection = DatabaseUtility.getConnection();
+         PreparedStatement statement = connection.prepareStatement(sql)) {
+
+        statement.setLong(1, id);
+
+        try (ResultSet result = statement.executeQuery()) {
+            if (result.next()) {
+                return new Book(
+                    result.getLong("id"),
+                    result.getString("title"),
+                    result.getString("author")
+                );
+            }
+        }
+    } catch (SQLException e) {
+        e.printStackTrace();
     }
 
+    return null;
+}
+
     public void delete(Book book) {
-        // TODO: Write a prepared statement to delete a book by its ID.
-        // Example: Use connection.prepareStatement() with a DELETE query.
-        // Set the book's ID in the prepared statement.
+    String sql = "DELETE FROM books WHERE id = ?";
+
+    try (Connection connection = DatabaseUtility.getConnection();
+         PreparedStatement statement = connection.prepareStatement(sql)) {
+
+        statement.setLong(1, book.getId());
+        statement.executeUpdate();
+
+    } catch (SQLException e) {
+        e.printStackTrace();
     }
 }
