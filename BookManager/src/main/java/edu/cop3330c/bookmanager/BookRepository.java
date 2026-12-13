@@ -39,11 +39,25 @@ public class BookRepository {
     }
 
     public void save(Book book) {
-        // TODO: Write a prepared statement to insert a new book into the database.
-        // Example: Use connection.prepareStatement with an INSERT SQL query.
-        // Remember to set the title and author fields using preparedStatement.setString().
-        // Use the generated keys to set the book's ID.
+    String sql = "INSERT INTO books (title, author) VALUES (?, ?)";
+
+    try (Connection connection = DatabaseUtility.getConnection();
+         PreparedStatement statement = connection.prepareStatement(
+                 sql, Statement.RETURN_GENERATED_KEYS)) {
+
+        statement.setString(1, book.getTitle());
+        statement.setString(2, book.getAuthor());
+        statement.executeUpdate();
+
+        try (ResultSet keys = statement.getGeneratedKeys()) {
+            if (keys.next()) {
+                book.setId(keys.getLong(1));
+            }
+        }
+    } catch (SQLException e) {
+        e.printStackTrace();
     }
+}
 
     public List<Book> findAll() {
         // TODO: Write a prepared statement or a simple query to retrieve all books.
