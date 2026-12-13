@@ -2,6 +2,8 @@
 // D. Singletary
 // 11/24/24
 // Database code for book manager
+// Michael eodice 
+// 12.13.26
 
 package edu.cop3330c.bookmanager;
 
