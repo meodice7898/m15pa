@@ -2,6 +2,8 @@
 // D. Singletary
 // 11/20/24
 // Book controller component in MVC example
+// Michael eodice
+// 12.13.26
 
 package edu.cop3330c.bookmanager;
 
@@ -46,8 +48,10 @@ public class BookController {
         BookController controller = new BookController();
 
         // Add books
-        controller.addBook("Effective Java", "Joshua Bloch");
-        controller.addBook("Clean Code", "Robert C. Martin");
+        controller.addBook("The Hobbit", "J.R.R. Tolkien");
+        controller.addBook("Dune", "Frank Herbert");
+        controller.addBook("The Hobbit", "J.R.R. Tolkien");
+        controller.addBook("", "");
 
         // List all books
         System.out.println("All Books: " + controller.getAllBooks());
